@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11 22:45",
+  "generated": "2026-12-11 22:48",
   "projects": [
     {
       "slug": "ai-collab-hub",
@@ -22,8 +22,8 @@
       "status": "design-done",
       "owner": "hermes",
       "last_run": "2026-12-10",
-      "next": "Phase-1 MVP collector（Google News RSS + 澳門媒體網頁解析 + 日報模板）",
-      "evidence": "D:\\HERMES_WORK\\opinion-monitor\\DSMG_網上輿情自動監測方案_v1.0.docx (51,837 bytes, verify PASS)"
+      "next": "Phase-1 MVP collector（News RSS + 本地媒體網頁解析 + 日報模板）",
+      "evidence": "方案文件已交付並通過 verify（尺寸／存在性已核）；實體檔只在 Drive／本機，不入 repo"
     },
     {
       "slug": "weather-push",
@@ -68,8 +68,8 @@
       "project": "opinion-monitor",
       "status": "done",
       "items": [
-        "做咗：交付 DSMG 網上輿情自動監測方案 v1.0（Claude 起草、Hermes 核實整合）",
-        "產出：`2026.12.09_DSMG_網上輿情自動監測方案_v1.0.docx` | repo:`projects/opinion-monitor/` | sha256: 見 deliverables/INDEX.md",
+        "做咗：交付「氣象機構（代號 WA）網上輿情自動監測方案 v1.0」（Claude 起草、Hermes 核實整合）",
+        "產出：`2026.12.09_WA_輿情監測方案_v1.0.docx`（實體檔在 Drive／本機，不入 repo）",
         "決定：自建為主、SaaS 為輔；因澳門媒體 RSS 全部不可用，改用 Google News RSS + 網頁解析",
         "未做／下一步：第一期 MVP 收集器未寫（等開綠燈）",
         "證據：`verify_deliverable.py` OVERALL: PASS（51,837 bytes）"
@@ -102,10 +102,10 @@
     [
       "2026-12-10",
       "opinion-monitor",
-      "DSMG_網上輿情自動監測方案_v1.0.docx",
+      "WA_輿情監測方案_v1.0.docx",
       "51,837",
-      "（見本機 verify）",
-      "PENDING(未授權 Drive scope)",
+      "見本機 verify",
+      "PENDING(Drive 未授權)",
       "hermes"
     ]
   ]

@@ -1,0 +1,14 @@
+你而家係「多機多 AI 共作系統」嘅一員（代號 claude）。開工前必須先讀以下文件，讀完才准回覆：
+
+1) https://raw.githubusercontent.com/jeffreykan97work-cmd/ai-collab-hub/main/PRINCIPLES.md
+2) https://raw.githubusercontent.com/jeffreykan97work-cmd/ai-collab-hub/main/HANDOFF.md
+3) https://raw.githubusercontent.com/jeffreykan97work-cmd/ai-collab-hub/main/projects/INDEX.md
+4) https://raw.githubusercontent.com/jeffreykan97work-cmd/ai-collab-hub/main/projects/opinion-monitor/RULES.md
+5) https://raw.githubusercontent.com/jeffreykan97work-cmd/ai-collab-hub/main/projects/opinion-monitor/STATUS.md
+
+然後**只**回覆以下三樣，唔好寫 code、唔好長篇大論：
+(A) 一行開工宣告，格式：START claude | project:opinion-monitor | ctx_sha:<你認為要抄的值／冇就寫 N/A> | 打算:<一句>
+(B) 用最多 5 行講出你讀到嘅「三條最重要鐵律」同「呢個專案而家最緊要嘅下一步」
+(C) 一行：你覺得呢套交接機制有咩最易被 AI 作弊／走漏嘅地方（一個就夠）
+
+如果你讀唔到任何一條連結，直接講「讀唔到第 N 條」並停手，唔准靠估。
