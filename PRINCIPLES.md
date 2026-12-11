@@ -39,14 +39,25 @@
 
 ## 3. 開工儀式（START RITUAL，5 步，缺一不可）
 
+**捷徑（建議）**：`python scripts/ctx.py <slug>` 會生成 `views/CONTEXT_<slug>.md`（紅線 + 規則 + 現況 + 最近 5 條 + ctx_sha，約 5,000 字）。讀呢一份就等於讀完第 1–4 步。
+
 1. `GET PRINCIPLES.md`（本文件）—— 讀完。
 2. `GET HANDOFF.md` —— 只讀**最新 20 條**（檔案係最新在上）。留意有冇 `LOCK` 或 `BLOCKER` 同你相關。
 3. `GET projects/INDEX.md` —— 確認你要做嘅專案 slug。
 4. `GET projects/<slug>/RULES.md` + `STATUS.md` —— 讀呢個專案嘅規矩同現況。
 5. 出一行開工宣告（寫入你嘅回覆第一行，唔使改 repo）：
-   `START <你的代號> | project:<slug> | 讀完:principle+handoff+rules | 打算:<一句>`
+   `START <你的代號> | project:<slug> | ctx_sha:<7位> | 打算:<一句>`
 
 **冇讀完第 1–4 步就動手 = 違規。** 如果你讀唔到（網絡／權限），要明確講「讀唔到 X，停手等指示」，唔准靠估。
+
+### 3.1 搶任務（避免兩個 AI 撞車）
+動手前先 claim，租約期內只有你可以寫：
+```bash
+python scripts/hub.py claim --project <slug> --task "<做咩>" --agent <代號>
+python scripts/hub.py checkpoint --task-id <T-...> --agent <代號> --step "草稿完成"
+python scripts/hub.py close --task-id <T-...> --agent <代號> --result done
+```
+租約（預設 60 分鐘）過期，其他 AI 才可以接手 —— 呢個就係「中途死掉」的處理方式：**唔使等死者自報**。
 
 ---
 
@@ -121,7 +132,42 @@
 
 ---
 
-## 10. 機器人可執行摘要（貼俾任何 AI 開頭用）
+## 10. 規則優先次序（衝突時點算）
+
+**安全紅線（S-*） ＞ 用戶當場指示 ＞ 專案 RULES ＞ 全域原則 ＞ 交接本內容**
+
+- 專案 RULES 要覆蓋一般原則，必須寫 `overrides: [G-x]` 並註明理由。
+- **S-\* 唔准覆蓋**（由 `scripts/hub.py` 與 code review 把關）。
+- 交接本的「下一步」只係**建議**；超出原任務範圍、涉及刪除、對外發布、付款 → 要人批。
+
+## 11. 資料分級（決定可否入 repo）
+
+| 級別 | GitHub（公開 repo） | Google Drive | 雲端 AI | 儀表板 |
+|---|---|---|---|---|
+| public | 可 | 可 | 可 | 可 |
+| internal | 可（去識別化） | 可 | 可（摘要） | 否 |
+| restricted | **禁止** | **禁止** | **禁止** | 否 |
+
+- 公職非公開資料（DSMG 內部數據、個人資料、未公開預報）**預設唔入呢個系統**。
+- repo 公開係為了讓外部 AI 免登入讀 raw；代價係**永不放敏感內容**。若日後要放內部資料，整個 repo 必須轉 private，並由 Hermes 貼 CONTEXT 俾外部 AI。
+
+## 12. 成本三層（唔失憶亦唔燒錢）
+
+| 層 | 內容 | 上限 | 幾時讀 |
+|---|---|---|---|
+| L0 | 紅線 + 開／收工指令 | ~1,500 字 | 每次 |
+| L1 | `views/CONTEXT_<slug>.md` | ~4,000 字 | 每個任務 |
+| L2 | 全文原則、歷史交接 | 按需 | 衝突／除錯／搜尋 |
+
+同一 session 內 `ctx_sha` 冇變就唔使重讀。
+
+## 13. 誠實狀態（claimed vs verified）
+
+- AI 只可以聲稱 **`claimed_done`**；**`verified` 只可以由另一個人或另一個 AI 核出**（executor 唔准自審）。
+- 儀表板一律顯示「自稱完成」，直到有人開檔核對並在交接本寫 `verified`。
+- 存在唔等於正確：檔案在 ≠ 內容對。
+
+## 14. 機器人可執行摘要（貼俾任何 AI 開頭用）
 
 ```
 你參與一個多機多 AI 共作系統。

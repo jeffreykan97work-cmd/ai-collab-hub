@@ -1,0 +1,12 @@
+{
+  "task_id": "T-20261211-2244-7mk8",
+  "project": "ai-collab-hub",
+  "title": "測試租約機制",
+  "owner": "hermes",
+  "state": "open",
+  "created": "2026-12-11T22:44:54+08:00",
+  "lease_until": "2026-12-11T23:44:54+08:00",
+  "steps": [],
+  "accept": [],
+  "result": null
+}
