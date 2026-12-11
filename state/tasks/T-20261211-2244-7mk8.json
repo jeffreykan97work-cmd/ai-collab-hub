@@ -5,8 +5,16 @@
   "owner": "hermes",
   "state": "open",
   "created": "2026-12-11T22:44:54+08:00",
-  "lease_until": "2026-12-11T23:44:54+08:00",
-  "steps": [],
+  "lease_until": "2026-12-11T23:45:03+08:00",
+  "steps": [
+    {
+      "n": 1,
+      "do": "ctx.py 已生成",
+      "out": null,
+      "at": "2026-12-11T22:45:03+08:00",
+      "by": "hermes"
+    }
+  ],
   "accept": [],
   "result": null
 }
