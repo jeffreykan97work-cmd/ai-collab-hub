@@ -1,0 +1,41 @@
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: bootstrap 可跑
+        run: python scripts/bootstrap.py --limit 5 --json > /dev/null
+      - name: dashboard 可生成
+        run: python scripts/build_dashboard.py
+      - name: 交接本格式檢查
+        run: |
+          python - <<'PY'
+          import re, sys, pathlib
+          t = pathlib.Path('HANDOFF.md').read_text(encoding='utf-8')
+          entries = re.findall(r'^## \[([^\]]+)\](.*)$', t, re.M)
+          assert entries, 'HANDOFF.md 冇任何條目'
+          bad = []
+          for ts, head in entries:
+              if 'project:' not in head:
+                  bad.append(head.strip()[:60])
+          if bad:
+              print('缺 project: 欄位的條目:', bad); sys.exit(1)
+          for ts, head in entries:
+              if not re.search(r'status:(done|partial|blocked)', head):
+                  print('缺 status 的條目:', head.strip()[:60]); sys.exit(1)
+          print(f'OK: {len(entries)} 條交接，格式合格')
+          PY
+      - name: 禁止 secrets 粗檢
+        run: |
+          ! grep -rInE '(sk-[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z\-_]{30,})' --include='*.md' --include='*.py' --include='*.json' . \
+            || (echo '偵測到疑似金鑰，禁止 push'; exit 1)

@@ -1,0 +1,15 @@
+# 暫時／本機檔案
+__pycache__/
+*.pyc
+scripts/config.json
+deliverables/_pending_upload/
+_t.txt
+_review_prompt.txt
+_review_claude.md
+# 大檔唔准入 repo（產出放 Drive）
+*.mp4
+*.mov
+*.pptx
+*.docx
+*.xlsx
+*.zip
