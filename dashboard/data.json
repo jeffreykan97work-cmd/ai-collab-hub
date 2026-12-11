@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-11 22:48",
+  "generated": "2026-12-11 22:55",
   "projects": [
     {
       "slug": "ai-collab-hub",
       "status": "done",
       "owner": "hermes",
       "last_run": "2026-12-11",
-      "next": "Cloudflare token + Drive 重新授權",
-      "evidence": "hub.py claim 被拒（已有租約）；checkpoint/close 成功"
+      "next": "Cloudflare token 到手即切 Pages；Drive 需重新授權 drive scope",
+      "evidence": "dashboard 重建成功；Claude 已能讀 raw URL 回 START 行"
     },
     {
       "slug": "antigravity-bridge",
@@ -35,6 +35,19 @@
     }
   ],
   "handoff": [
+    {
+      "ts": "2026-12-11 22:55",
+      "who": "hermes → all",
+      "project": "ai-collab-hub",
+      "status": "done",
+      "items": [
+        "做咗：落實 public＋代號化決策（PRINCIPLES §11 加決策紀錄），並用本系統自己寫第一條交接（dogfood）",
+        "產出：（無檔案產出）",
+        "決定：維持 public：外部 AI 免登入讀 raw，敏感內容一律代號化",
+        "未做／下一步：Cloudflare token 到手即切 Pages；Drive 需重新授權 drive scope",
+        "證據：dashboard 重建成功；Claude 已能讀 raw URL 回 START 行"
+      ]
+    },
     {
       "ts": "2026-12-11 22:45",
       "who": "hermes → all",

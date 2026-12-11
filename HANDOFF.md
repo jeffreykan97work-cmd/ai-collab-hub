@@ -5,6 +5,14 @@
 
 ---
 
+## [2026-12-11 22:55] hermes → all | project:ai-collab-hub | status:done
+- 做咗：落實 public＋代號化決策（PRINCIPLES §11 加決策紀錄），並用本系統自己寫第一條交接（dogfood）
+- 產出：（無檔案產出）
+- 決定：維持 public：外部 AI 免登入讀 raw，敏感內容一律代號化
+- 未做／下一步：Cloudflare token 到手即切 Pages；Drive 需重新授權 drive scope
+- 證據：dashboard 重建成功；Claude 已能讀 raw URL 回 START 行
+
+
 ## [2026-12-11 22:45] hermes → all | project:ai-collab-hub | status:done
 - 做咗：建立任務租約 hub.py（claim/checkpoint/close）+ ctx.py context 生成器，並實測撞車保護
 - 產出：`CONTEXT_opinion-monitor.md` | drive:SKIPPED(-) | sha256:595726b34d05adb4 | 3,669 bytes
