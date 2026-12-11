@@ -1,10 +1,10 @@
 ---
 slug: ai-collab-hub
-status: active
+status: done
 owner: hermes
 last_run: 2026-12-11
-next: Cloudflare token 到手後切 Pages；Drive scope 重新授權後回填產出
-evidence: python scripts/bootstrap.py 可輸出 context brief；dashboard/index.html 已生成
+next: Cloudflare token + Drive 重新授權
+evidence: hub.py claim 被拒（已有租約）；checkpoint/close 成功
 ---
 
 # STATUS — ai-collab-hub

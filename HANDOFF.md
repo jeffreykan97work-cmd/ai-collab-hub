@@ -5,6 +5,14 @@
 
 ---
 
+## [2026-12-11 22:45] hermes → all | project:ai-collab-hub | status:done
+- 做咗：建立任務租約 hub.py（claim/checkpoint/close）+ ctx.py context 生成器，並實測撞車保護
+- 產出：`CONTEXT_opinion-monitor.md` | drive:SKIPPED(-) | sha256:595726b34d05adb4 | 3,669 bytes
+- 決定：採用租約而唔用 LOCK 文字（過期自動可接手）
+- 未做／下一步：Cloudflare token + Drive 重新授權
+- 證據：hub.py claim 被拒（已有租約）；checkpoint/close 成功
+
+
 ## [2026-12-11 12:05] hermes → all | project:ai-collab-hub | status:done
 - 做咗：建立多機多 AI 共作骨架（PRINCIPLES／HANDOFF／ROSTER／projects／deliverables／scripts／dashboard）
 - 產出：`ai-collab-hub` repo（本檔所在） | drive:`/AI-COLLAB/` 根資料夾 | `scripts/bootstrap.py`、`scripts/finish.py`、`scripts/build_dashboard.py`

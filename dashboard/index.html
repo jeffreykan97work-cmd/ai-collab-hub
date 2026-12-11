@@ -40,15 +40,15 @@ a{color:var(--acc)}
 <body>
 <header class="top">
   <h1>多機多 AI 共作儀表板</h1>
-  <div class="sub">GitHub 記憶 · Google Drive 產出 · Cloudflare 門面 ｜ 更新 2026-12-11 22:43</div>
+  <div class="sub">GitHub 記憶 · Google Drive 產出 · Cloudflare 門面 ｜ 更新 2026-12-11 22:45</div>
 </header>
 <div class="wrap">
   <h2>專案狀態</h2>
   <div class="grid">
         <div class="card proj">
-          <div class="prow"><strong>ai-collab-hub</strong> <span class="badge muted">active</span></div>
+          <div class="prow"><strong>ai-collab-hub</strong> <span class="badge ok">完成</span></div>
           <div class="meta">owner: hermes · last: 2026-12-11</div>
-          <div class="next">下一步：Cloudflare token 到手後切 Pages；Drive scope 重新授權後回填產出</div>
+          <div class="next">下一步：Cloudflare token + Drive 重新授權</div>
         </div>
         <div class="card proj">
           <div class="prow"><strong>antigravity-bridge</strong> <span class="badge warn">進行中</span></div>
@@ -66,8 +66,14 @@ a{color:var(--acc)}
           <div class="next">下一步：下一條天氣片做 render 前 HTML preview</div>
         </div></div>
 
-  <h2>交接動態（最新 3 條）</h2>
+  <h2>交接動態（最新 4 條）</h2>
   <div class="grid" style="grid-template-columns:1fr">
+        <article class="card entry">
+          <header><span class="ts">2026-12-11 22:45</span> <span class="badge ok">完成</span>
+            <span class="pill">ai-collab-hub</span></header>
+          <div class="who">hermes → all</div>
+          <ul><li>做咗：建立任務租約 hub.py（claim/checkpoint/close）+ ctx.py context 生成器，並實測撞車保護</li><li>產出：`CONTEXT_opinion-monitor.md` | drive:SKIPPED(-) | sha256:595726b34d05adb4 | 3,669 bytes</li><li>決定：採用租約而唔用 LOCK 文字（過期自動可接手）</li><li>未做／下一步：Cloudflare token + Drive 重新授權</li><li>證據：hub.py claim 被拒（已有租約）；checkpoint/close 成功</li></ul>
+        </article>
         <article class="card entry">
           <header><span class="ts">2026-12-11 12:05</span> <span class="badge ok">完成</span>
             <span class="pill">ai-collab-hub</span></header>
@@ -89,10 +95,10 @@ a{color:var(--acc)}
 
   <h2>最近產出</h2>
   <table><thead><tr><th>日期</th><th>專案</th><th>檔名</th><th>大小</th><th>sha256</th><th>Drive</th><th>負責</th></tr></thead>
-  <tbody><tr><td>2026-12-10</td><td>opinion-monitor</td><td>DSMG_網上輿情自動監測方案_v1.0.docx</td><td>51,837</td><td>（見本機 verify）</td><td>PENDING(未授權 Drive scope)</td><td>hermes</td></tr></tbody></table>
+  <tbody><tr><td>2026-12-11</td><td>ai-collab-hub</td><td>CONTEXT_opinion-monitor.md</td><td>3,669</td><td>595726b34d05adb4</td><td>SKIPPED(-)</td><td>hermes</td></tr><tr><td>2026-12-10</td><td>opinion-monitor</td><td>DSMG_網上輿情自動監測方案_v1.0.docx</td><td>51,837</td><td>（見本機 verify）</td><td>PENDING(未授權 Drive scope)</td><td>hermes</td></tr></tbody></table>
 </div>
 <footer>
-  由 <code>scripts/build_dashboard.py</code> 自動生成 — 最後更新 2026-12-11 22:43 ·
+  由 <code>scripts/build_dashboard.py</code> 自動生成 — 最後更新 2026-12-11 22:45 ·
   <a href="data.json">data.json</a>
 </footer>
 </body></html>
